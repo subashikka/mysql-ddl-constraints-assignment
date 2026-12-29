@@ -1,0 +1,109 @@
+-- Creating a new database
+
+create database  employees_db;
+
+use employees_db;
+
+-- CREATE TABLE DEPARTMENT 
+create table departments (
+department_id int auto_increment primary key ,
+department_name varchar(100) not null unique
+);
+
+-- CREATE TABLE LOCATION 
+create table location  (
+location_id int auto_increment primary key ,
+location_name varchar (50) not null 
+);
+
+-- CREATE TABLE EMPLOYEES
+create table employees  (
+employees_id int auto_increment primary key ,
+employees_name varchar(50) not null ,
+gender ENUM('M','F'),
+Age INT,
+
+    Hire_date DATE DEFAULT (CURRENT_DATE),
+    Designation VARCHAR(100),
+    Salary DECIMAL(10,2),
+    department_id INT,
+    location_id INT,
+    
+    foreign key(department_id)
+    REFERENCES departments(department_id),
+
+    FOREIGN KEY (location_id)
+    REFERENCES location(location_id)
+);
+use employees_db;
+
+-- ALTER TABLE EMPLOYEES 
+
+alter table  employees
+add column email varchar(100) unique;
+
+-- MODIFY TABLE EMPLOYEES
+alter table employees
+modify column designation varchar (250);
+
+-- DROP EMPLOYEES
+ALTER TABLE employees
+DROP COLUMN age;
+
+-- RENAME COLUMN 
+ALTER TABLE DEPARTMENTS 
+RENAME DEPARTMENTS_INFO;
+
+
+DESCRIBE Employees;
+-- RENAME COLUMN 
+ALTER TABLE location
+RENAME locations;
+
+
+-- RENAME TABLE EMPLOYEES
+ALTER TABLE employees 
+RENAME column  hire_date to date_of_joining;
+
+
+-- TRUNCATION EMPLOYEES
+TRUNCATE TABLE employees;
+
+USE employees_db;
+
+INSERT INTO departments_info
+(department_id, department_name)
+VALUES
+(1, 'IT'),
+(2, 'Finance'),
+(3, 'Sales'),
+(4, 'HR');
+
+SELECT * FROM departments_info;
+
+INSERT INTO locations
+(location_id, location_name)
+VALUES
+(1, 'Chennai'),
+(4, 'Bangalore'),
+(8, 'Hyderabad'),
+(9, 'Mumbai');
+
+SELECT * FROM locations;
+
+
+INSERT INTO employees
+(employees_name, gender, Date_of_joining, designation, salary, department_id, location_id)
+VALUES
+('Arun', 'M', '2026-12-28', 'Data Analyst', 45000, 1, 1),
+('Anita Sharma', 'F', '2025-10-02', 'Accountant', 45020, 2, 4),
+('Suresh Reddy', 'M', '2026-07-19', 'Software Engineer', 60000, 4, 8),
+('Priya Nair', 'F', '2026-06-06', 'Sales Manager', 75000, 3, 9);
+
+
+select*from employees
+
+-- DROP EMPLOYEES
+DROP TABLE employees;
+
+DROP DATABASE employees_db;
